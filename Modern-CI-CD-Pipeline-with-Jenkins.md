@@ -1,4 +1,13 @@
-Modern CI/CD Pipeline with Jenkins
+
+# Modern CI/CD Pipeline with Jenkins
+
+
+# What is Jenkins?
+Jenkins is an open-source automation tool used to build and test software projects. The tool makes it more convenient for developers to integrate changes to the project. Jenkins achieves Continuous Integration with the help of plugins.
+
+Jenkins happens to be the best fit for building a CI/CD pipeline because of its flexibility, openness, plugin-capabilities, and ease of use.
+
+
 
 # Installing Jenkins
 
@@ -177,3 +186,139 @@ Now you have been directed to the “Getting Started” page, simply select “i
 
 Now you’ve been directed to the page where you create your user account. Enter the required information.
 Now you have successfully installed docker inside of a Jenkins container, now you can successfully perform that job you have in mind that requires Docker.
+
+# CI/CD Jenkins Scripted Pipelines	
+
+Jenkins continually builds, tests, delivers, deploys, and integrates software and applications. It makes it easier for DevOps engineers and teams to implement continuous integration. It ensures that the end users always have the new versions and builds of the software or application.
+
+To get started with Jenkins, you are required to have the following:
+
+1. [GitHub](https://github.com/) account
+
+You will use GitHub as your source code repository. You will create a GitHub repository and then push your project files to this remote repository. 
+
+Your project will have a `Jenkinsfile` and a `Dockerfile`. The `Jenkinsfile` will define the stages for the Jenkins Pipeline.
+
+The `Dockerfile` will have commands for building a Docker image. 
+
+2. [Docker Hub](https://hub.docker.com/) account
+
+Jenkins Pipeline will push the Docker image to your Docker Hub repository. In the Jenkinsfile, you will add a stage to instruct the Jenkins Pipeline to push the Docker image to your Docker Hub repository. We will create the Jenkinsfile later. Let’s start by installing Jenkins.
+
+
+# Add the GitHub Credentials to Jenkins
+
+Jenkins will use the GitHub credentials for authentication when creating the Jenkins Pipeline from the source code repository. You will add your GitHub username and password. Follow the steps shown in the images below:
+
+1. First Step: In your Jenkins Dashboard, click `Manage Jenkins`
+
+2. Second Step: Click `Manage Credentials`
+
+3. Third Step: Click `New Credentials`
+
+4. Fourth Step: Add `Username`, `Password`, `ID`, and `Description`
+
+**Our credentials are now ready to use. The next step is to add the Docker Hub credentials to Jenkins.**
+
+
+# Add the Docker Hub Credentials to Jenkins
+
+You could use your password for your Docker Hub credentials, but it’s better to create an access token to login into Docker Hub. The Jenkins pipeline will use your Docker Hub username and access token when pushing the Docker image to the Docker Hub repository. To create the Docker Hub access token, follow the steps below:
+
+1. First Step: Log into your Docker Hub account
+
+2. Second Step: Click `Account Settings`
+
+3. Third Step: Click `Security`
+
+4. Fourth Step: Click `New Access Token`
+
+5. Fifth Step: Add Access Token Description
+
+After adding the access token description, click `Generate`. Copy and save the generated access token. You will go back to the Jenkins `Manage Credentials` and add the new credentials as shown below:
+
+**Our two credentials are now ready to use. The next step is to create the Project files.**
+
+
+# Creating Project Files
+
+In your PC, create a new folder named `jenkins-docker`. In the folder, create a file named `Dockerfile` without any extension and add the following Docker command:
+ ```
+FROM alpine:3.13.5
+ ```
+
+This command will instruct Docker to build an Alpine-based Docker image. We have a very simple Dockerfile with only a single instruction/command. Next, create a file named `Jenkinsfile` without any extension. Open the file and the following Jenkins Pipeline stages:
+
+ ```
+pipeline {
+  agent any
+  options {
+    buildDiscarder(logRotator(numToKeepStr: '5'))
+  }
+  environment {
+    DOCKERHUB_CREDENTIALS = credentials('dockerhub')
+  }
+  stages {
+    stage('Build') {
+      steps {
+        sh 'docker build -t lloydmatereke/jenkins-docker-hub .'
+      }
+    }
+    stage('Login') {
+      steps {
+        sh 'echo $DOCKERHUB_CREDENTIALS_PSW | docker login -u $DOCKERHUB_CREDENTIALS_USR --password-stdin'
+      }
+    }
+    stage('Push') {
+      steps {
+        sh 'docker push lloydmatereke/jenkins-docker-hub'
+      }
+    }
+  }
+  post {
+    always {
+      sh 'docker logout'
+    }
+  }
+}
+
+ ```
+
+The Jenkinsfile will create a Jenkins Pipeline with three stages: `Build`, `Login`, and `Push`.
+
+**Build stage**
+
+Here, you will use the Dockerfile to build an Alpine-based Docker image. It will name the Docker image `lloydmatereke/jenkins-docker-hub`. Replace this name with your Docker Hub username.
+
+**Login stage**
+
+At this stage you will use the `DOCKERHUB_CREDENTIALS ` credentials to login into the Docker Hub account. Note: My GitHub credential is named `dockerhub`. Ensure you replace this with your credentials name.
+
+**Push stage**
+
+Then you will push the `$USERNAME/jenkins-docker-hub` Docker image to Docker Hub.
+
+**The Jenkins Pipeline also has a post-logout action. It uses the `docker logout` to log out from your Docker Hub account. The next is to push the project files to GitHub.**
+
+# Pushing the Project Files to GitHub
+
+To push the Project files to GitHub, use the Git commands listed 
+
+example.
+
+**Login to your Ubuntu Server with Docker**
+
+```
+apt update -
+apt install git
+git --version
+```
+
+**Login to you github account**
+
+```
+git config user.name aeonmike
+git config user.email mike.cabalin@gmail.com
+mkdir 
+```
+
