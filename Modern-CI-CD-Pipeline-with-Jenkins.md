@@ -242,14 +242,34 @@ After adding the access token description, click `Generate`. Copy and save the g
 
 # Creating Project Files
 
-In your PC, create a new folder named `jenkins-docker`. In the folder, create a file named `Dockerfile` without any extension and add the following Docker command:
+In your Linux Server, create a new folder named `jenkins-docker`. In the folder, create a file named `Dockerfile` without any extension and add the following Docker command:
+
+``` 
+mkdir jenkins-docker
+```
+
+```
+nano Dockerfile
+
+```
+
+_Paste the code below_
+
  ```
+
 FROM alpine:3.13.5
- ```
+```
 
-This command will instruct Docker to build an Alpine-based Docker image. We have a very simple Dockerfile with only a single instruction/command. Next, create a file named `Jenkinsfile` without any extension. Open the file and the following Jenkins Pipeline stages:
+_Create Jenkinsfile_
 
- ```
+```
+nano Jenkinsfile
+
+```
+
+_Paste the code below_
+
+```
 pipeline {
   agent any
   options {
@@ -282,6 +302,10 @@ pipeline {
   }
 }
 
+This command will instruct Docker to build an Alpine-based Docker image. We have a very simple Dockerfile with only a single instruction/command. Next, create a file named `Jenkinsfile` without any extension. Open the file and the following Jenkins Pipeline stages:
+
+
+
  ```
 
 The Jenkinsfile will create a Jenkins Pipeline with three stages: `Build`, `Login`, and `Push`.
@@ -304,12 +328,13 @@ Then you will push the `$USERNAME/jenkins-docker-hub` Docker image to Docker Hub
 
 To push the Project files to GitHub, use the Git commands listed 
 
-example.
 
 **Login to your Ubuntu Server with Docker**
 
+_Install git in Ubuntu Server_
+
 ```
-apt update -
+apt update -y
 apt install git
 git --version
 ```
@@ -319,6 +344,7 @@ git --version
 ```
 git config user.name aeonmike
 git config user.email mike.cabalin@gmail.com
-mkdir 
+mkdir MyProjects
+
 ```
 
