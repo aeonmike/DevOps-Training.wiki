@@ -350,3 +350,42 @@ cd jenkins-docker
 
 ```
 
+# Creating a Jenkins Job
+
+To create a Jenkins job, follow the steps shown in the images below.
+
+
+1. Step Open: Go back to the Jenkins dashboard and click `Create a job`
+
+ 
+2. Second Step: Enter the item name
+ 
+3. Third Select the `Multibranch Pipeline`, then click `OK`
+ 
+4. Configure the Pipeline
+
+You add the `GitHub credentials` and `Repository HTTPS URL` to configure the Jenkins pipeline:
+ 
+**Scanning the Repository **
+
+After configuring the Pipeline, Jenkins starts scanning the repository until it finds a `Jenkinsfile` as shown below:
+ 
+From the image above Jenkins, Jenkins has scanned the repository and found a `Jenkinsfile` in the `main` branch. Jenkins will use `Jenkinsfile` to run the Jenkins pipeline. 
+
+**Running the Jenkins Pipeline**
+
+After scanning the repository, Jenkins will start the Jenkins pipeline using the `Jenkinsfile`. To get the Pipeline output, click on the `Console Output` as shown below:
+ 
+After clicking the output, it displays the following:
+ 
+The output above shows the Jenkins Pipeline has started running. It will then go through all the pipeline stages and implement the steps. After completing the stages, it will either output a `SUCCESS` or `FAILURE` message:
+ 
+From the image above, our Jenkins pipeline displays a `SUCCESS` message. It shows that the Jenkins Pipeline had finished building and pushing the Docker image to Docker Hub. It finally logged out of the Docker Hub account. All the stages in the Pipeline are shown in the image below:
+ 
+ 
+You can then login into your Docker Hub account to see the pushed Docker image:
+ 
+**The Jenkins pipeline pushed the Docker image to Docker Hub. We have successfully used the Jenkins Pipeline to build and push a Docker image to Docker Hub.**
+
+
+
