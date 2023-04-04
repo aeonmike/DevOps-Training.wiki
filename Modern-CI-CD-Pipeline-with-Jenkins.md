@@ -281,7 +281,7 @@ pipeline {
   stages {
     stage('Build') {
       steps {
-        sh 'docker build -t lloydmatereke/jenkins-docker-hub .'
+        sh 'docker build -t aeonmike/jenkins-docker-hub .'
       }
     }
     stage('Login') {
@@ -291,7 +291,7 @@ pipeline {
     }
     stage('Push') {
       steps {
-        sh 'docker push lloydmatereke/jenkins-docker-hub'
+        sh 'docker push aeonmike/jenkins-docker-hub'
       }
     }
   }
@@ -316,11 +316,13 @@ Here, you will use the Dockerfile to build an Alpine-based Docker image. It will
 
 **Login stage**
 
-At this stage you will use the `DOCKERHUB_CREDENTIALS ` credentials to login into the Docker Hub account. Note: My GitHub credential is named `dockerhub`. Ensure you replace this with your credentials name.
+At this stage you will use the `DOCKERHUB_CREDENTIALS ` credentials to login into the Docker Hub account. 
+
+Note: My GitHub credential is named `dockerhub`. Ensure you replace this with your credentials name.
 
 **Push stage**
 
-Then you will push the `$USERNAME/jenkins-docker-hub` Docker image to Docker Hub.
+Then you will push the `aeonmike/jenkins-docker-hub` Docker image to Docker Hub.
 
 **The Jenkins Pipeline also has a post-logout action. It uses the `docker logout` to log out from your Docker Hub account. The next is to push the project files to GitHub.**
 
@@ -344,7 +346,7 @@ git --version
 ```
 git config user.name aeonmike
 git config user.email mike.cabalin@gmail.com
-mkdir MyProjects
+cd jenkins-docker
 
 ```
 
