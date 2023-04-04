@@ -1,6 +1,6 @@
 Modern CI/CD Pipeline with Jenkins
 
-# Installing upstream Jenkins
+# Installing Jenkins
 
 1. Make sure you don't have Jenkins installed from Ubuntu repositories -- you'll get problems if you try to mix it with upstream packages
 
