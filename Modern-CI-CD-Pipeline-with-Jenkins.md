@@ -366,7 +366,7 @@ To create a Jenkins job, follow the steps shown in the images below.
 
 You add the `GitHub credentials` and `Repository HTTPS URL` to configure the Jenkins pipeline:
  
-**Scanning the Repository **
+**Scanning the Repository**
 
 After configuring the Pipeline, Jenkins starts scanning the repository until it finds a `Jenkinsfile` as shown below:
  
@@ -389,3 +389,38 @@ You can then login into your Docker Hub account to see the pushed Docker image:
 
 
 
+# Here's an example Jenkinsfile that pulls an image from DockerHub:
+
+```
+nano Jenkinsfile_pull
+```
+
+```
+pipeline {
+    agent any
+    stages {
+        stage('Pull Image') {
+            steps {
+                script {
+                    docker.withRegistry('https://registry.hub.docker.com', 'dockerhub-credentials') {
+                        def imageName = 'aeonmike/myimage:latest'
+                        docker.image(imageName).pull()
+                    }
+                }
+            }
+        }
+    }
+}
+
+```
+**In this example:**
+
+1. The pipeline uses any available agent to run.
+
+2. The pipeline has a single stage called "Pull Image".
+
+3. The "Pull Image" stage has a single step, which uses the docker.withRegistry method to authenticate with DockerHub using the credentials stored in a Jenkins credential with ID 'dockerhub-credentials'.
+
+4. The step then specifies the name of the image to pull (aeonmike/myimage:latest) and calls the pull() method on the Docker image object returned by docker.image(imageName).
+
+**You can customize this example to fit your specific use case, such as changing the image name, credentials, and registry URL.**
