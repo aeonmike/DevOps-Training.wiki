@@ -115,3 +115,65 @@ Modern CI/CD Pipeline with Jenkins
   - install the plugins you want
   - create an admin user account
   - you're done!  start adding some projects or something
+
+
+# Installing Jenkins using Docker Image
+
+1. First off, we are going to install Jenkins on our local machine but containerized using docker. If you can recall, one of the advantages of Jenkins is its platform independence meaning it can run on any platform such as macOS, Windows, or Linux and still perform similarly across platforms. Let’s get right into it.
+
+
+For this hands-on lab docker needs to be installed on your host machine (maybe local or on the cloud. This machine is a Linux machine). If you wish to follow along you can simply follow this link to install docker on your local machine.
+
+Now we are going to run docker and expose the port 8080 from the container and bind it on our host machine at port 8080 as well, so we can access Jenkins on this docker container. We are going to open another port 50000 and bind it to the host machine, this port is where the Jenkins master and worker nodes would be communicating from. We are also going to run the docker container in “detached” mode so it can run as a daemon (background process). And lastly, we would mount volumes where the jobs, plugins, etc. containing Jenkins would be stored. 
+
+Now let’s go ahead and run the following commands on our local machine
+
+ ```
+docker run -p 8080:8080 -p 50000:50000 -d -v /var/run/docker.sock:/var/run/docker.sock -v jenkins_home:/var/jenkins_home jenkins/jenkins:lts
+
+ ```
+
+2. Now let’s run an interactive shell on the Jenkins container that has been created, so we can install docker inside of this Jenkins container. In order to do that, we perform the following command:
+
+
+ ```
+docker exec -it --user root <container id> bash
+ ```
+
+
+Replace <container id> with whatever your Jenkins container id is when you perform the command sudo docker ps -a
+
+Once inside the Jenkins container, simply run this command to install docker inside of the Jenkins container:
+
+ ```
+curl https://get.docker.com/ > dockerinstall && chmod 777 dockerinstall && ./dockerinstall
+ ```
+
+3. the command above transfers the docker quick installation script from https://get.docker.com/ and runs the script which then installs docker inside of the container.
+
+Exit out of the Jenkins container interactive shell, and run the following command to change permissions on “docker.sock” for added security.
+
+ ```
+sudo chmod 666 /var/run/docker.sock
+
+ ```
+
+Finally, Docker has been installed inside of the Jenkins container!
+
+4. Now let’s navigate to our browser and connect to Jenkins at localhost:8080As you can see displayed on your browser, Jenkins requests to be unlocked with the password stored inside of the directory specified. Let’s unlock Jenkins by copying the password from the directory specified. We do that by performing the following command:
+
+ ```
+docker exec -it <container id> bash
+ ```
+
+ ```
+cat var/jenkins_home/secrets/initialAdminPassword
+
+ ```
+
+5. On your terminal, the password would be displayed as something like this fce7b34895cf4ba0860f8d2c8fe8487a .You simply copy the password and paste it into the space provided.
+
+Now you have been directed to the “Getting Started” page, simply select “install suggested plugins”. Now you have to wait patiently as each plugin gets installed.
+
+Now you’ve been directed to the page where you create your user account. Enter the required information.
+Now you have successfully installed docker inside of a Jenkins container, now you can successfully perform that job you have in mind that requires Docker.
