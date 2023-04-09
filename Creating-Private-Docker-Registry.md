@@ -128,6 +128,42 @@ apt install nginx -y
 
 As part of the prerequisites, you’ve enabled HTTPS at your domain. To expose your secured Docker Registry there, you’ll only need to configure Nginx to forward traffic from your domain to the registry container.
 
+```
+sudo nano /etc/nginx/sites-available/your_domain_name 
+```
+
+Copy and Paste the code below
+
+```
+server {
+	listen 80;
+  # Replace your_domain_name with your domain name
+  server_name your_domain_name;
+
+    location / {
+      # Do not allow connections from docker 1.5 and earlier
+      # docker pre-1.6.0 did not properly set the user agent on ping, catch "Go *" user agents
+      if ($http_user_agent ~ "^(docker\/1\.(3|4|5(?!\.[0-9]-dev))|Go ).*$" ) {
+        return 404;
+      }
+
+      proxy_pass                          http://localhost:5000;
+      proxy_set_header  Host              $http_host;   # required for docker client's sake
+      proxy_set_header  X-Real-IP         $remote_addr; # pass on real client's IP
+      proxy_set_header  X-Forwarded-For   $proxy_add_x_forwarded_for;
+      proxy_set_header  X-Forwarded-Proto $scheme;
+      proxy_read_timeout                  900;
+    }
+}
+```
+
+Port forwarding isn’t complete yet. You need to attach a symbolic link first. You will link /etc/nginx/sites-available/your_domain_name configuration file to /etc/nginx/sites-enabled/. The full command follows:
+
+```
+cd /etc/nginx/sites-enabled/ && sudo ln -s /etc/nginx/sites-available/your_domain_name .
+```
+
+--
 
 You have already set up the /etc/nginx/sites-available/your_domain file, containing your server configuration. Open it for editing by running:
 
