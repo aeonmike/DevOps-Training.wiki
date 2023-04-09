@@ -31,17 +31,17 @@ Add the following lines, which define a basic instance of a Docker Registry:
 
 
 ```
-version: '3'
-
+version: '3.3' 
 services:
   registry:
-    image: registry:2
+    image: registry:latest 
+		restart: always
     ports:
     - "5000:5000"
     environment:
-      REGISTRY_STORAGE_FILESYSTEM_ROOTDIRECTORY: /data
+      REGISTRY_STORAGE_FILESYSTEM_ROOTDIRECTORY: /data 
     volumes:
-      - ./data:/data
+      - ./data:/data 
 ```
 
 
