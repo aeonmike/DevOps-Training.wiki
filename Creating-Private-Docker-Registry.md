@@ -1,4 +1,31 @@
 # Install Ubuntu Server 20.04
+  Install Docker
+
+Copy and Paste the code below on Ubuntu Console
+
+Step 1
+```
+{
+  apt install -y apt-transport-https ca-certificates curl gnupg-agent software-properties-common
+  curl -fsSL https://download.docker.com/linux/ubuntu/gpg | apt-key add -
+  add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
+  apt update && apt install -y docker-ce=5:19.03.10~3-0~ubuntu-focal containerd.io
+}
+
+```
+Step 2
+
+```
+{
+sudo curl -L "https://github.com/docker/compose/releases/download/1.28.5/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+sudo chmod +x /usr/local/bin/docker-compose
+docker-compose --version
+}
+```
+
+-----
+
+# Creating the Docker compose file
 
 
 
