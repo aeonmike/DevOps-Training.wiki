@@ -2,42 +2,42 @@
 Kubectl is the command line configuration tool for Kubernetes that communicates with a Kubernetes API server. Using Kubectl allows you to create, inspect, update, and delete Kubernetes objects. This cheatsheet will serve as a quick reference to make commands on many common Kubernetes components and resources. You can use the full command for an object on things like pod(s) or the shortcode variation mentioned in parantheses in the heading of each section. They will all generate the same outcome. You'll also want to be sure to follow up most of the commands with the specific <name> of the resource you are managing.
 
 Cluster Management
+
 Display endpoint information about the master and services in the cluster
 
-kubectl cluster-info
+`kubectl cluster-info`
  
 
 Display the Kubernetes version running on the client and server
 
-kubectl version
+`kubectl version`
  
 
 Get the configuration of the cluster
 
-kubectl config view
+`kubectl config view`
  
 
 List the API resources that are available
 
-kubectl api-resources
+`kubectl api-resources`
  
 
 List the API versions that are available
 
-kubectl api-versions
+`kubectl api-versions`
  
 
 List everything
 
-kubectl get all --all-namespaces
+`kubectl get all --all-namespaces`
  
 
-Daemonsets
+**Daemonsets**
 Shortcode = ds
-
 List one or more daemonsets
 
-kubectl get daemonset
+`kubectl get daemonset`
  
 
 Edit and update the definition of one or more daemonset
