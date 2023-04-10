@@ -19,3 +19,9 @@ network:
         - devsecops.local
   version: 2
 ```
+
+Delete all running docker images
+
+```
+docker rm -vf $(docker ps -aq)
+```
