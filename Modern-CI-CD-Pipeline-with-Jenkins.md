@@ -1,3 +1,78 @@
+# This presentation has been prepared to bring the CI / CD process concept closer, showing its advantages and use-cases. The presentation consists of:
+
+the theoretical part - this presentation (article below is my cheatsheet for this presentation)
+the practical part - Jenkins pipeline configuration using Jenkinsfile
+
+Presentation content:
+* CI / CD - explanation of the term.
+* CI / CD - what the process looks like.
+* CI / CD - advantages and disadvantages.
+* Good practices - do's and don'ts.
+* Jenkinsfile - what is it for?.
+
+# Introduction
+
+The most common source of errors in the work environment is man, especially if their work is repeatable. Therefore, every task a machine can do should be. It helps to significantly reduce the number of errors and frees human resources.
+
+# What is Continuous Integration?
+
+_Continuous integration_
+
+The main point of continuous integration is to detect errors as early as possible in build process.
+Continuous integration puts a great emphasis on testing automation to check that the application is not broken whenever new commits are integrated into the main branch.
+
+# What is Continuous Delivery?
+
+_Continuous delivery_
+
+Continuous delivery is an extension of continuous integration. Continuous Delivery ensures that the code is ready and can be delivered at any time. Requires CI!
+
+# What is Continuous Deployment?
+
+Continuous deployment is very similar to Continuous delivery. The only difference is that continuous delivery require manual deployment (or more specificly approval).
+
+_The main purpose of CD is to release automatically every good build to the users._
+
+**CI vs CD vs CD**
+
+# Benefits from implementing CI/CD process in projects
+
+_Continuous Integration:_
+
+* Detecting bug in early stage - the earlier bug is detected, the less harm it makes
+* Reduces bug count.
+* The development process becomes more transparent - teams is notifed when build fails and what caused it.
+* Efficient - since whole process is automated, manual testing is reduced.
+
+Continuous Delivery & Deployment:
+* Reduce the risk - deployment process may get complicated. It can consist of many steps. The more complicated the process, the greater the probability of human error. By automating this process we can assure, that every deployment will look similar.
+* Painless deployment, happier team.
+* Reduces costs.
+* A fully automated and transparent process.
+* Releases may happend more frequently.
+
+# Diagram of how CI/CD process may look like:
+
+**code > commit changes > build > unit test > deploy to staging machine > auto tests > deploy to production**
+
+# How to start
+
+At the moment there is a lot of solutions for CI/CD on the market. The most popular ones are:
+
+* Travis CI
+* Circle CI
+* Jenkins
+* TeamCity
+* Gitlab CI
+* Codeship
+* Bamboo
+
+# Additional software used in CI/CD process:
+* Docker
+* Kubernates
+* PM2
+* Virtual machines
+* All sorts of communication apps
 
 # Modern CI/CD Pipeline with Jenkins
 
