@@ -126,10 +126,12 @@ sudo apt update -y
 5. Install the Let's Encrypt client so you can get a free SSL certificate
 
   ```
+  {
   apt-get install augeas-lenses build-essential ca-certificates libaugeas0 libffi-dev libssl-dev python-dev python-virtualenv
   virtualenv /opt/letsencrypt
   /opt/letsencrypt/bin/pip install -U pip setuptools wheel
   /opt/letsencrypt/bin/pip install -U letsencrypt letsencrypt-apache
+  }
   ```
 
 6. Generate an SSL certificate for your domain (replace `jenkins.example.com` with your domain and `you@example.com` with your email address)
@@ -209,6 +211,114 @@ sudo apt update -y
   - create an admin user account
   - you're done!  start adding some projects or something
 
+
+# Configure Nginx as a Reverse Proxy for Jenkins
+
+It is a good idea to use Nginx as a reverse proxy to access the Jenkins. To do so, install the Nginx using the following command:
+
+```
+apt-get install nginx -y
+```
+
+Once the nginx is installed, create an Nginx configuration file with the following command:
+
+```
+nano /etc/nginx/conf.d/jenkins.conf
+```
+
+Add the following lines:
+
+```
+upstream jenkins {
+  keepalive 32;
+  server 127.0.0.1:8080;
+}
+
+# Required for Jenkins websocket agents
+map $http_upgrade $connection_upgrade {
+        default upgrade;
+        '' close;
+}
+
+server {
+  listen          80;
+
+  server_name     jenkins.domain.com;
+
+  # this is the jenkins web root directory
+  # (mentioned in the /etc/default/jenkins file)
+  root            /var/run/jenkins/war/;
+
+  access_log      /var/log/nginx/access.log;
+  error_log       /var/log/nginx/error.log;
+  # pass through headers from Jenkins that Nginx considers invalid
+  ignore_invalid_headers off;
+
+  location ~ "^/static/[0-9a-fA-F]{8}\/(.*)$" {
+    rewrite "^/static/[0-9a-fA-F]{8}\/(.*)" /$1 last;
+  }
+
+  location /userContent {
+    root /var/lib/jenkins/;
+    if (!-f $request_filename){
+      #this file does not exist, might be a directory or a /**view** url
+      rewrite (.*) /$1 last;
+      break;
+    }
+    sendfile on;
+  }
+
+  location / {
+      sendfile off;
+      proxy_pass         http://12.0.0.1;
+      proxy_redirect     default;
+      proxy_http_version 1.1;
+
+      # Required for Jenkins websocket agents
+      proxy_set_header   Connection        $connection_upgrade;
+      proxy_set_header   Upgrade           $http_upgrade;
+
+      proxy_set_header   Host              $host;
+      proxy_set_header   X-Real-IP         $remote_addr;
+      proxy_set_header   X-Forwarded-For   $proxy_add_x_forwarded_for;
+      proxy_set_header   X-Forwarded-Proto $scheme;
+      proxy_max_temp_file_size 0;
+
+      #this is the maximum upload size
+      client_max_body_size       10m;
+      client_body_buffer_size    128k;
+
+      proxy_connect_timeout      90;
+      proxy_send_timeout         90;
+      proxy_read_timeout         90;
+      proxy_buffering            off;
+      proxy_request_buffering    off; # Required for HTTP CLI commands
+      proxy_set_header Connection ""; # Clear for keepalive
+  }
+
+}
+```
+
+Save and close the file then verify the Nginx configuration using the following command:
+
+```
+nginx -t
+```
+
+You should get the following output:
+
+```
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+```
+
+Finally, restart the Nginx service with the following command:
+
+```
+systemctl restart nginx
+```
+
+------------------------------------------------------------
 
 # Installing Jenkins using Docker Image
 
