@@ -295,7 +295,7 @@ Generate SSL for jenkins.devsecops-academe.com
 ```
 {
 sudo apt install certbot python3-certbot-nginx -y
-sudo certbot --nginx d jenkins.devsecops-academe.com
+sudo certbot --nginx -d jenkins.devsecops-academe.com
 }
 ```
 
