@@ -95,9 +95,14 @@ Jenkins happens to be the best fit for building a CI/CD pipeline because of its 
 2. Add the upstream Jenkins package repository
 
   ```
-  wget -q -O - https://pkg.jenkins-ci.org/debian/jenkins-ci.org.key | apt-key add -
-  echo deb http://pkg.jenkins-ci.org/debian binary/ > /etc/apt/sources.list.d/jenkins.list
-  apt-get update
+  {
+curl -fsSL https://pkg.jenkins.io/debian-stable/jenkins.io-2023.key | sudo tee \
+  /usr/share/keyrings/jenkins-keyring.asc > /dev/null
+echo deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] \
+  https://pkg.jenkins.io/debian-stable binary/ | sudo tee \
+  /etc/apt/sources.list.d/jenkins.list > /dev/null
+ apt update -y
+}
   ```
   
 3. Install Jenkins and configure it not to be reachable directly
