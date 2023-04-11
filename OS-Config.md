@@ -20,6 +20,12 @@ network:
   version: 2
 ```
 
+Note: After editing network, apply it using the CLI below
+
+```
+netplan apply
+```
+
 Delete all running docker images
 
 ```
