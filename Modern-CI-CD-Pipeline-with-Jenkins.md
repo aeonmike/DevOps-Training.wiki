@@ -299,6 +299,20 @@ sudo certbot --nginx -d jenkins.devsecops-academe.com
 }
 ```
 
+# Let access the Jenkins web 
+
+At your linux console
+
+```
+cat /var/lib/jenkins/secrets/initialAdminPassword
+```
+
+* Open https://jenkins.devsecops-academe.com/ and continue with the setup:
+* type the initial admin password from /var/lib/jenkins/secrets/initialAdminPassword
+* install the plugins you want
+* create an admin user account
+* you're done! start adding some projects or something
+
 ------------------------------------------------------------
 
 # Installing Jenkins using Docker Image
