@@ -96,12 +96,13 @@ Jenkins happens to be the best fit for building a CI/CD pipeline because of its 
 
   ```
   {
-curl -fsSL https://pkg.jenkins.io/debian-stable/jenkins.io-2023.key | sudo tee \
+sudo apt install openjdk-11-jdk-headless -y
+sudo curl -fsSL https://pkg.jenkins.io/debian-stable/jenkins.io-2023.key | sudo tee \
   /usr/share/keyrings/jenkins-keyring.asc > /dev/null
-echo deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] \
+sudo echo deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] \
   https://pkg.jenkins.io/debian-stable binary/ | sudo tee \
   /etc/apt/sources.list.d/jenkins.list > /dev/null
- apt update -y
+sudo apt update -y
 }
   ```
   
@@ -109,10 +110,10 @@ echo deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] \
  
    ```
     {
-   apt-get install jenkins -y
-   echo 'JENKINS_ARGS="$JENKINS_ARGS --httpListenAddress=127.0.0.1 --ajp13ListenAddress=127.0.0.1"' >> /etc/default/jenkins
-   systemctl enable jenkins 
-   systemctl restart jenkins 
+   sudo apt-get install jenkins -y
+   sudo echo 'JENKINS_ARGS="$JENKINS_ARGS --httpListenAddress=127.0.0.1 --ajp13ListenAddress=127.0.0.1"' >> /etc/default/jenkins
+   sudo systemctl enable jenkins 
+   sudo systemctl restart jenkins 
     }
    ```
 
