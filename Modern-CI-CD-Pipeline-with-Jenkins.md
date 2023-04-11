@@ -197,11 +197,13 @@ sudo apt update -y
 9. Enable the virtual host
 
   ```
+{
   mkdir /var/www/jenkins.example.com
   mkdir /var/log/apache2/jenkins.example.com
   a2enmod ssl proxy_http rewrite headers
   a2ensite jenkins.example.com
-  service apache2 reload
+  systemctl reload apache2 
+}
   ```
   
 10. Open https://jenkins.example.com/ and continue with the setup:
@@ -215,6 +217,8 @@ sudo apt update -y
 # Configure Nginx as a Reverse Proxy for Jenkins
 
 It is a good idea to use Nginx as a reverse proxy to access the Jenkins. To do so, install the Nginx using the following command:
+
+
 
 ```
 apt-get install nginx -y
@@ -316,6 +320,15 @@ Finally, restart the Nginx service with the following command:
 
 ```
 systemctl restart nginx
+```
+
+# Adding Free SSL using Letsencrypt
+
+```
+{
+sudo apt install certbot python3-certbot-nginx -y
+sudo certbot --nginx -d devsecops-academe.com -d jenkins.devsecops-academe.com
+}
 ```
 
 ------------------------------------------------------------
