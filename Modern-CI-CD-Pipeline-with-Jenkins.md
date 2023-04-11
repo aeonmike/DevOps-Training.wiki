@@ -290,10 +290,12 @@ systemctl restart nginx
 
 # Adding Free SSL using Letsencrypt
 
+Generate SSL for jenkins.devsecops-academe.com
+
 ```
 {
 sudo apt install certbot python3-certbot-nginx -y
-sudo certbot --nginx -d devsecops-academe.com -d jenkins.devsecops-academe.com
+sudo certbot --nginx d jenkins.devsecops-academe.com
 }
 ```
 
