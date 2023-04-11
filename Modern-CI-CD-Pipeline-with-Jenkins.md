@@ -1,4 +1,4 @@
-# This presentation has been prepared to bring the CI / CD process concept closer, showing its advantages and use-cases. The presentation consists of:
+# CI / CD process concept 
 
 the theoretical part - this presentation (article below is my cheatsheet for this presentation)
 the practical part - Jenkins pipeline configuration using Jenkinsfile
