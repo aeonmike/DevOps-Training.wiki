@@ -256,7 +256,7 @@ server {
 
   # this is the jenkins web root directory
   # (mentioned in the /etc/default/jenkins file)
-  root            /var/run/jenkins/war/;
+  root            /usr/share/java/;
 
   access_log      /var/log/nginx/access.log;
   error_log       /var/log/nginx/error.log;
