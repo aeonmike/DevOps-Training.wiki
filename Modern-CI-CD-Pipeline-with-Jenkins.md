@@ -117,7 +117,9 @@ sudo apt update -y
     }
    ```
 
-4. Install Apache
+# We have 2 options for our Web Server: Apache or Nginx
+
+# Options 1: Install Apache Web Server
 
   ```
   apt-get install apache2
@@ -214,7 +216,10 @@ sudo apt update -y
   - you're done!  start adding some projects or something
 
 
-# Configure Nginx as a Reverse Proxy for Jenkins
+
+--------------------------------------------------------------
+
+# Option 2: Configure Nginx as a Reverse Proxy for Jenkins
 
 It is a good idea to use Nginx as a reverse proxy to access the Jenkins. To do so, install the Nginx using the following command:
 
