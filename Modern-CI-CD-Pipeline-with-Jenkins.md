@@ -108,12 +108,12 @@ echo deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] \
 3. Install Jenkins and configure it not to be reachable directly
  
    ```
-{
+    {
    apt-get install jenkins -y
    echo 'JENKINS_ARGS="$JENKINS_ARGS --httpListenAddress=127.0.0.1 --ajp13ListenAddress=127.0.0.1"' >> /etc/default/jenkins
    systemctl enable jenkins 
    systemctl restart jenkins 
-}
+    }
    ```
 
 4. Install Apache
