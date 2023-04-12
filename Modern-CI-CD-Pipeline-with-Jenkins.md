@@ -613,3 +613,19 @@ pipeline {
 4. The step then specifies the name of the image to pull (aeonmike/myimage:latest) and calls the pull() method on the Docker image object returned by docker.image(imageName).
 
 **You can customize this example to fit your specific use case, such as changing the image name, credentials, and registry URL.**
+
+# Adding Slave Docker-node to Jenkins Master
+
+Install Docker
+
+
+Install Java
+
+
+Enroll
+
+Node running the registration
+
+```
+java -jar agent.jar -jnlpUrl https://jenkins.devsecops-academe.com/manage/computer/docker%2Dnode/jenkins-agent.jnlp -secret @secret-file -workDir "/home/jenkins" &
+```
