@@ -614,6 +614,7 @@ pipeline {
 
 **You can customize this example to fit your specific use case, such as changing the image name, credentials, and registry URL.**
 
+--------------------
 # Adding Slave Docker-node to Jenkins Master
 
 Install Docker
