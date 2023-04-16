@@ -491,3 +491,10 @@ In Kubectl you can specify optional flags with commands. Here are some of the mo
 **Help for kubectl**
 
 **-h**
+
+
+*DANGER AHEAD*
+
+To delete everything from a certain namespace you use the -n flag:
+
+kubectl delete all --all -n {namespace}
