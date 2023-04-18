@@ -647,22 +647,34 @@ java -jar agent.jar -jnlpUrl https://jenkins.devsecops-academe.com/manage/comput
 
 ---
 
-Connect Kubernetes to Jenkins
+# Connect Kubernetes to Jenkins
 
 
-# Create a service account:
+## Create a service account:
 
+```
 kubectl create serviceaccount jenkins
+```
 
 Once created, Kubernetes will create a secret token bound to the service account. Using below command on the terminal list the secrets and find the secret bound to jenkins service account.
 
-# Create a cluster role binding for the service account with the cluster role.
-
+## Create a cluster role binding for the service account with the cluster role.
+```
 kubectl create clusterrolebinding jenkins-binding --clusterrole=cluster-admin --serviceaccount=default:jenkins
+```
 
-# Fetch the token for the service account that you created.
+## Fetch the token for the service account that you created.
 
+```
 kubectl get secret
-kubectl describe secrets jenkins-token-z259g
+```
 
+'Find the jenkins-token-<ID>'
+
+`Sample showing on my RKE cluster`
+
+```
+kubectl describe secrets jenkins-token-z259g
+```
+We can get the CODE: and Add/Enter it on Jenkins -> Manage Accounts
 
