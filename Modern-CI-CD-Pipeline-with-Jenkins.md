@@ -643,3 +643,26 @@ Node running the registration
 ```
 java -jar agent.jar -jnlpUrl https://jenkins.devsecops-academe.com/manage/computer/docker%2Dnode/jenkins-agent.jnlp -secret @secret-file -workDir "/home/jenkins" &
 ```
+
+
+---
+
+Connect Kubernetes to Jenkins
+
+
+# Create a service account:
+
+kubectl create serviceaccount jenkins
+
+Once created, Kubernetes will create a secret token bound to the service account. Using below command on the terminal list the secrets and find the secret bound to jenkins service account.
+
+# Create a cluster role binding for the service account with the cluster role.
+
+kubectl create clusterrolebinding jenkins-binding --clusterrole=cluster-admin --serviceaccount=default:jenkins
+
+# Fetch the token for the service account that you created.
+
+kubectl get secret
+kubectl describe secrets jenkins-token-z259g
+
+
