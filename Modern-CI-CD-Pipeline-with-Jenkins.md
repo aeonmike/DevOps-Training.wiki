@@ -678,3 +678,27 @@ kubectl describe secrets jenkins-token-z259g
 ```
 We can get the CODE: and Add/Enter it on Jenkins -> Manage Accounts
 
+------
+
+# Use a Particular Jenkins Slave Node to run Build Process
+
+To use a particular Jenkins slave node in running a multi-branch pipeline job, you can specify the label of the desired node in the job configuration.
+
+
+1. Navigate to your Jenkins dashboard and click on "New Item" to create a new multi-branch pipeline job.
+
+2. Enter a name for the job and select "Multi-Branch Pipeline" as the job type. Click "OK" to continue.
+
+3. In the job configuration page, scroll down to the "Build Configuration" section and click on the "Add" button next to "Pipeline script".
+
+4. In the "Pipeline script" dialog, select "Pipeline script from SCM" and specify the location of your Jenkinsfile in your source code repository.
+
+5. In the "General" section of the job configuration page, scroll down to the "Advanced Project Options" and select "Restrict where this project can be run".
+
+6. Enter the label of the desired slave node in the "Label Expression" field. For example, if your desired node has the label "linux", enter "linux" in the "Label Expression" field.
+
+7. Click "Save" to save the job configuration.
+
+Now, when you run the multi-branch pipeline job, **Jenkins will use the specified slave node** to execute the job.
+
+Note that the specified slave node must have the necessary tools and dependencies installed to run the job. You can install these tools and dependencies on the node using the "Manage Jenkins" page and the "Manage Nodes" option.
