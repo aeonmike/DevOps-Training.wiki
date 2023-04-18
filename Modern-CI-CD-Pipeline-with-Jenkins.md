@@ -501,7 +501,7 @@ The Jenkinsfile will create a Jenkins Pipeline with three stages: `Build`, `Logi
 
 **Build stage**
 
-Here, you will use the Dockerfile to build an Alpine-based Docker image. It will name the Docker image `lloydmatereke/jenkins-docker-hub`. Replace this name with your Docker Hub username.
+Here, you will use the Dockerfile to build an Alpine-based Docker image. It will name the Docker image `aeonmike/jenkins-docker-hub`. Replace this name with your Docker Hub username.
 
 **Login stage**
 
