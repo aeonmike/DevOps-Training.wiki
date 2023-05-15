@@ -1,3 +1,575 @@
+# Docker Commands
+
+* docker –version
+* docker pull
+* docker run
+* docker ps
+* docker ps -a
+* docker exec
+* docker stop
+* docker kill
+* docker commit
+* docker login
+* docker push
+* docker images
+* docker rm
+* docker rmi
+* docker build
+
+`docker –version`
+
+This command is used to get the currently installed version of docker
+
+```
+docker version
+```
+
+ 
+# Docker pull
+
+Usage: docker pull <image name>
+This command is used to pull images from the docker repository(hub.docker.com)
+
+```
+docker pull ubuntu
+```
+
+## How Pull Command works in Docker?
+
+When we run the pull command from the command line, it first checks locally or on the host for the images and if the image does not exist locally then the Docker daemon connects to the public registry ‘hub.docker.com’ if there is no private registry mentioned in the ‘daemon.json’ file and pulls the Docker image mentioned in the command and if it finds the image locally then it checks for the updates and downloads newer version of the image. It actually matches the digest of the image behind the scene. Also, if we don’t mention the tag then it pulls the image with the ‘latest’ tag by default.
+
+
+## Scenario: – Different ways to pull Docker images from Docker Hub.
+
+1. Pull the ‘alpine’ image without any tag as shown below:
+
+```
+docker pull alpine
+```
+
+In the above example, we can see that if we don’t provide any tag, the Docker daemon pulls the image with the ‘latest’ tag by default and pull the image only if there is an image that exists with the latest tag.
+
+Pull image with a specific tag, for example, we will pull the same ‘alpine’ image with a different tag i.e. ‘edge’ as shown below: 
+
+```
+docker pull alpine:edge
+```
+
+In the above example, we can see that we have specified the tag after ‘:’ so we can specify any tag that you want to download, it might be a version like 3, 3.12, 3.12.0, etc. We can browse the public repository for available tags of any image.
+
+We can even pull images by digest. We can see that there is a key called digest when we pull the images in the above examples, so we can use that digest to pull the image as shown below: 
+
+```
+docker pull alpine@sha256:3e92a8388546f6b15943678d323afdbbf1d950368264e0317b45e469dfa81d53
+```
+
+In the above example, we have pulled the ‘alpine:edge’ image but using the digest and we have to use ‘@’ after image name instead of ‘:’. Pulling the image using digest is very helpful if the application is supported to any specific Docker image because there is a newer version of the same image and with the same tag is getting updated so the application might break.
+
+Let’s pull another image named ‘ubuntu’ using tag and digest as shown below: –
+
+```
+docker pull ubuntu:20.04
+docker pull ubuntu@sha256:bc2f7250f69267c9c6b66d7b6a81a54d3878bb85f1ebb5f951c896d13e6ba537
+```
+
+In the above example, we have first used the tag to download the image and then used the digest of the same image to pull the image and we can see the status that says ‘Image is up to date …..’ because we are pulling the same image.
+
+## Scenario #1: Pull the Image from a Different Registry or Private Registry
+
+As we know, the pull command downloads images from Docker hub by default, however, we can pull images from our private registry or any different registry, just we have to specify the path of that registry while pulling the image from that registry, for example, if we already have a registry running as a container on the same server, we can use below command to pull Docker images from that local registry.
+
+```
+docker pull localhost:5000/alpine
+```
+In the above snapshot, we can see that we have first mentioned the path of the registry followed by repository name and then tag and the path is nothing but the URL of that server without a protocol specifier (https://).
+
+The important thing is the image must be available on the private registry. For purpose of this example, first tagged an existing alpine image with the name ‘localhost:5000/alpine’ and pushed it to the local registry.
+
+## Scenario #2: Pull a Repository with all Available Tags
+
+We can use the ‘–all-tags’ or ‘-a’ option to pull all images with different tags at once as the ‘docker pull’ command pulls only one image at a time by default and the command is shown as below: –
+
+```
+docker pull --all-tags alpine
+```
+
+In the above example, we can see that it has started downloading all the images with different tags from the ‘alpine’ repository. We can use the ‘ctrl+c’ keyboard shortcut to interrupt the pull. We can use the ‘docker image ls’ command to verify the same as shown in the below snapshot: –
+
+```
+docker image ls
+```
+
+## Scenario #3: Pull the Docker Images which is not signed and content-trust is enabled
+
+We can use the ‘–disable-content-trust’ option to download unverified images as shown below: –
+
+```
+docker pull localhost:5000/alpine
+docker pull --disable-content-trust localhost:5000/alpine
+```
+
+In the above snapshot, we can see that the first command thrown an error while pulling the image as the image is not verified and the ‘DOCKER_CONTENT_TRUST’ is enabled, however, when we use the ‘—disable-content-trust’ option, we can pull the image without any error. By default, it is disabled so to test this scenario we can use the ‘export DOCKER_CONTENT_TRUST=1’ command to enable it.
+
+## Scenario #4: Pull the Image without any verbose output
+
+We can use the ‘–quiet’ or ‘-q’ option to suppress the verbose output as shown below: –
+
+```
+docker pull -q nginx:alpine
+```
+In the above snapshot, we can see that output does not show the different layers that are downloaded or digest or status as we can see those if we pull the image without ‘-q’ option as shown in the below snapshot: –
+
+```
+docker pull nginx:alpine
+```
+
+
+
+
+# Docker run
+
+Usage: docker run -it -d <image name>
+
+This command is used to create a container from an image
+
+```
+docker run -it -d ubuntu
+```
+
+## Run the Container in the Foreground 
+
+By default, when no option is provided to the docker run command, the root process is started in the foreground. This means that the standard input, output, and error from the root process are attached to the terminal session.
+
+```
+docker container run nginx
+```
+
+The output of the nginx process will be displayed on your terminal. Since there are no connections to the webserver, the terminal is empty.
+
+
+To stop the container, terminate the running Nginx process by pressing CTRL+C.
+
+## Run the Container in Detached Mode
+
+To keep the container running when you exit the terminal session, start it in a detached mode. This is similar to running a Linux process in the background .
+
+Use the -d option to start a detached container:
+
+```
+docker container run -d nginx
+```
+050e72d8567a3ec1e66370350b0069ab5219614f9701f63fcf02e8c8689f04fa
+
+
+The detached container will stop when the root process is terminated.
+You can list the running containers using the docker container ls command.
+To attach your terminal to the detached container root process, use the docker container attach command.
+
+## Remove the Container After Exit
+By default, when the container exits, its file system persists on the host system.
+The --rm options tells docker run command to remove the container when it exits automatically:
+
+```
+docker container run --rm nginx
+```
+
+The Nginx image may not be the best example to clean up the container’s file system after the container exits. This option is usually used on foreground containers that perform short-term tasks such as tests or database backups.
+
+
+## Set the Container Name
+
+In Docker, each container is identified by its UUID and name. By default, if not explicitly set, the container’s name is automatically generated by the Docker daemon.
+
+Use the --name option to assign a custom name to the container:
+
+```
+docker container run -d --name my_nginx nginx
+```
+
+The container name must be unique. If you try to start another container with the same name, you’ll get an error similar to this:
+
+docker: Error response from daemon: Conflict. The container name "/my_nginx" is already in use by container "9...c". You have to remove (or rename) that container to be able to reuse that name.
+
+Run docker container ls -a to list all containers, and see their names:
+
+```
+docker container ls
+Copy
+CONTAINER ID  IMAGE  COMMAND                 CREATED         STATUS         PORTS   NAMES
+9d695c1f5ef4  nginx  "nginx -g 'daemon of…"  36 seconds ago  Up 35 seconds  80/tcp  my_nginx
+```
+The meaningful names are useful to reference the container within a Docker network or when running docker CLI commands.
+
+
+## Publishing Container Ports
+
+By default, if no ports are published, the process running in the container is accessible only from inside the container.
+Publishing ports means mapping container ports to the host machine ports so that the ports are available to services outside of Docker.
+
+To publish a port use the -p options as follows:
+
+```
+-p host_ip:host_port:container_port/protocol
+```
+
+If no host_ip is specified, it defaults to 0.0.0.0.
+If no protocol is specified, it defaults to TCP.
+To publish multiple ports, use multiple -p options.
+To map the TCP port 80 (nginx) in the container to port 8080 on the host localhost interface, you would run:
+
+```
+docker container run --name web_server -d -p 8080:80 nginx
+```
+
+You can verify that the port is published by opening http://localhost:8080 in your browser or running the following curl command on the Docker host:
+
+```
+curl -I http://localhost:8080
+```
+
+The output will look something like this:
+
+```
+HTTP/1.1 200 OK
+Server: nginx/1.17.6
+Date: Tue, 26 Nov 2019 22:55:59 GMT
+Content-Type: text/html
+Content-Length: 612
+Last-Modified: Tue, 19 Nov 2019 12:50:08 GMT
+Connection: keep-alive
+ETag: "5dd3e500-264"
+Accept-Ranges: bytes
+```
+
+## Sharing Data (Mounting Volumes)
+
+When a container is stopped, all data generated by the container is removed. Docker Volumes are the preferred way to make the data persist and share it across multiple containers.
+
+To create and manage volumes, use the -p options as follows:
+
+```
+-v host_src:container_dest:options
+```
+
+The host_src can be an absolute path to a file or directory on the host or a named volume.
+The container_dest is an absolute path to a file or directory on the container.
+Options can be rw (read-write) and ro (read-only). If no option is specified, it defaults to rw.
+To explain how this works, let’s create a directory on the host and put an index.html file in it:
+
+```
+mkdir public_html
+echo "Testing Docker Volumes" > public_html/index.html
+```
+
+Next, mount the public_html directory into /usr/share/nginx/html in the container:
+
+```
+docker run --name web_server -d -p 8080:80 -v $(pwd)/public_html:/usr/share/nginx/html nginx
+```
+
+Instead of specifying the absolute path to the public_html directory, we’re using the $(pwd) command, which prints the current working directory .
+
+Now, if you type http://localhost:8080 in your browser, you should see the contents of the index.html file. You can also use curl:
+
+```
+curl http://localhost:8080
+```
+
+## Testing Docker Volumes
+
+Run the Container Interactively
+When dealing with the interactive processes like bash, use the -i and -t options to start the container.
+
+The -it options tells Docker to keep the standard input attached to the terminal and allocate a pseudo-tty:
+
+```
+docker container run -it nginx /bin/bash
+```
+
+The container’s Bash shell will be attached to the terminal, and the command prompt will change:
+
+```
+root@1da70f1937f5:/#
+```
+
+Now, you can interact with the container’s shell and run any command inside of it.
+
+In this example, we provided a command (/bin/bash) as an argument to the docker run command that was executed instead of the one specified in the Dockerfile.
+
+
+
+
+# Docker ps
+
+This command is used to list the running containers
+
+## List all containers whether it is running or not.
+
+Solution: We have to use the ‘-a’ or ‘–all’ option with the ‘docker ps’ command as below: –
+
+```
+docker ps -a
+docker ps –all
+```
+
+Explanation: In the above snapshot, we can see that there are 5 containers because if you see the first snapshot where containers were created, I have run the same command twice.
+
+
+## Docker ps filter
+
+Use the ‘-f’ or ‘–filter’ option to filter out the specific container.
+
+Let’s filter out the container based on its container ID as below: –
+
+```
+docker ps -a -f "id=355b1893e282"
+docker ps -a -f "id=35"
+```
+
+Note: – In the above snapshot, we have used the ‘-a’ flag as well to list the container even if it is not running. It is recommended to use the ‘-a’ flag with a filter. We can also use the short ID, but it must be unique.
+
+We can also filter the containers based on their name as below: –
+
+```
+docker container ls -a -f "name=test-con1"
+docker container ls -a -f "name=test"
+```
+
+Note: – we can use a few keywords of the container name, and it will output the containers if the Docker daemon finds any container having those keywords in the name.
+
+```
+docker container ls -a -f "name=t"
+docker container ls -a -f "name=con"
+```
+
+We can use labels to filter the containers if containers have labels on them, so let’s create two more containers having labels on them.
+
+```
+docker run -d --label type=web nginx
+docker run -d --label env=prod ubuntu sleep 3600
+```
+
+
+```
+docker ps -f "label=env"
+docker ps -f “label=type”
+docker ps -f “label=type=web”
+```
+
+Explanation: In the above snapshot, we can see that we can list the containers which have a specific label; for ex., the first and the second commands show all the containers which have label “env” and “type” respectively on it regardless of the value and the third command shows all the container which has label “type” and the value of the label “type” must be “web”.
+
+We can also filter the containers based on their image name, image ID, tags, and layers.
+
+```
+docker ps -a -f ancestor=alpine
+docker ps -a -f ancestor=3fd9065eaf02
+```
+
+## Docker ps formatting display
+
+Format the output of the ‘docker ps’ command using the GO template with the format option.
+
+Let’s display only the container ID as below: –
+
+```
+docker ps --format {{.ID}}
+docker ps -a --format {{.ID}}
+```
+
+We can output more than one field; just we need to add that field as below: –
+
+```
+docker ps -a  --format "{{.ID}} {{.Names}}"
+```
+
+We can use the ‘\t’ to make some space and also provide any symbol in between to make the output pretty as below: –
+docker ps -a --format "{{.ID}} -> \t {{.Names}}”
+
+
+We can output the fields that are not visible by default as well and use the ‘table’ directives to show the headers in the output as shown below: –
+
+```
+docker ps -a --format "table {{.ID}} \t {{.Names}} \t {{.Labels}} \t {{.Size}}"
+```
+
+In the above snapshot, we can now see the field headers as well.
+
+
+If we have a situation where we want to display the last n number of containers that are created, we can use the ‘-n’ option as below: –
+
+```
+docker ps -n 2
+```
+
+Note: – It includes stopped containers as well, so there is no need to specify the ‘-a’ flag.
+
+
+## List the latest created container.
+
+Solution: We can use the ‘-l’ option to list the lastest created container as below: –
+
+```
+docker ps -l
+```
+Sometimes data of few columns get truncated because of screen size. List the containers without truncating the columns’ data.
+
+Solution: We can use the ‘–no-trunc’ option to show all columns’ data as below: –
+
+```
+docker ps -n 2 --no-trunc
+```
+Note:- We can use this option with other options as well, like format, filter, etc.
+
+
+## Show only the container ID of the containers.
+
+Solution:  We can use the ‘–quiet’ or ‘-q’ option to list only container ID as below: –
+
+```
+docker ps --quiet
+docker ps -a --quiet
+```
+
+Show the size of the container without using the ‘format’ option.
+
+Solution: We have separate options ‘–size’ or ‘-s’ to list the size of the container.
+
+```
+docker ps -a -s
+```
+
+This command is very useful while doing troubleshooting, mostly useful with the ‘filter’ option.
+It helps to output the list of containers as per our need using the ‘format’ option that we can use for reporting purposes.
+It has multiple options that can be used together to filter and format the list of containers.
+
+
+# Docker exec
+
+Usage: docker exec -it <container id> bash
+This command is used to access the running container
+
+It will be very difficult to run the external command on top of the running docker container. If the container is already in a running state (in the background). To run the command on the running docker container, we need to use the special keyword, i.e. exec. It is also known as the executable command option. To run the command, we need to define the running command in a specific order or follow the specific syntax.
+
+In the same, we need to define the multiple keywords or the options like exec, different options, container id, commands (that need to be executing on top of the running docker container), different types of arguments, etc. Then, as per the provided inputs, the docker exec command will consider the different options and the arguments. Then, it will take the command which is available in the docker exec command and run on the specific running container (the container ID that we have maintained the exec command).
+
+## Exec into docker container: List the files on running docker container.
+
+In the docker environment, we are able to list the file contents on the running docker container.
+
+```
+docker exec 7e20c58dcd17 ls /
+```
+
+Explanation :
+
+As per the above command, we are running the “ls” command on the running docker container, i.e. “7e20c58dcd17”.
+Exec into docker container: Create the file on the running docker container.
+In the docker environment, we are able to create the new file on the running docker container.
+
+```
+docker exec 7e20c58dcd17 touch /test_file
+```
+
+Explanation:
+
+As per the above command, we are creating the “test_file” on the running docker container, i.e. “7e20c58dcd17”.
+Exec into docker container: List the number of process on the running docker.
+In docker, we are able to list out the number of the running processes. Here, we need to use the exec command utility.
+
+```
+docker exec 7e20c58dcd17 ps
+```
+
+As per the above command, we are using the exec command. With the help of the exec command, we are running the “ps” command on top of the running docker container, i.e. “7e20c58dcd17”.
+
+# Docker Backup
+
+Creating the backup of the docker container.
+In the docker environment, we are creating the docker container backup.
+
+```
+docker commit 8bc5ff47b4db centos:ver1
+```
+
+Explanation:
+As per the above command, we are doing the docker container “8bc5ff47b4db” backup.
+
+## list backup images
+
+```
+docker images
+```
+
+7. docker stop
+
+Usage: docker stop <container id>
+
+This command stops a running container
+
+docker_stop - Docker Commands - Edureka
+
+8. docker kill
+
+Usage: docker kill <container id>
+
+This command kills the container by stopping its execution immediately. The difference between ‘docker kill’ and ‘docker stop’ is that ‘docker stop’ gives the container time to shutdown gracefully, in situations when it is taking too much time for getting the container to stop, one can opt to kill it
+
+docker_kill - Docker Commands - Edureka
+
+9. docker commit
+
+Usage: docker commit <conatainer id> <username/imagename>
+
+This command creates a new image of an edited container on the local system
+
+docker_commit - Docker Commands - Edureka
+
+10. docker login
+
+DevOps Training
+This command is used to login to the docker hub repository
+
+docker_login - Docker Commands - Edureka
+
+11. docker push
+
+Usage: docker push <username/image name>
+
+This command is used to push an image to the docker hub repository
+
+docker_push - Docker Commands - Edureka
+
+12. docker images
+
+This command lists all the locally stored docker images
+
+docker_images - Docker Commands - Edureka
+
+13. docker rm
+
+Usage: docker rm <container id>
+
+This command is used to delete a stopped container
+
+docker_rm - Docker Commands - Edureka
+
+14. docker rmi
+
+Usage: docker rmi <image-id>
+
+This command is used to delete an image from local storage
+
+docker_rmi - Docker Commands - Edureka
+
+15. docker build
+
+Usage: docker build <path to docker file>
+
+This command is used to build an image from a specified docker file
+
+
+
+
 ## Run exited docker container
 
 docker start $(docker ps -a -q --filter "status=exited")
