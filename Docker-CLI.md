@@ -500,6 +500,128 @@ As per the above command, we are doing the docker container “8bc5ff47b4db” b
 docker images
 ```
 
+## Remove one or more containers.
+
+Step 1: Create three containers; one should be in the exited state, and the other two must be in running state as below:
+
+```
+docker run -d ubuntu
+docker run -d nginx
+docker run -d nginx
+```
+
+each run of container will create / generate its name
+
+
+Step 2: Let’s try to delete all the containers at once as below:
+
+sample if the container generate this name for each
+
+```
+docker rm gallant_volhard brave_borg reverent_bell
+```
+
+
+In the above snapshot, we can see that the only exited container got deleted. However, the other two running containers did not get deleted. Therefore, we can see that those containers are still running in the below snapshot.
+
+
+```
+docker ps -a
+```
+
+We have now two ways to get rid of these containers, either we stop the container first and then delete it or use the ‘-f’ flag to remove the container forcefully.
+
+## Step 3: Let’s stop the ‘gallant_volhard’ container and delete it as below:
+
+```
+docker stop gallant_volhard && docker rm gallant_volhard
+```
+
+We got the container name two times because we have used two commands at the same, the one is to stop the container and the second one is to remove it.
+
+## Step 4: Let’s forcefully remove the container using the ‘-f’ flag as below:
+
+
+```
+docker rm -f brave_borg
+```
+
+## Remove linked containers and links.
+
+Step 1: Let’s create a linked container using below the commands:
+
+```
+docker run -d --name my-db mysql sleep 3600
+docker run -d -P --name my-web --link my-db:db nginx
+```
+
+Step 2: Delete the containers running under link /my-web and /my-db as shown below:
+
+```
+docker rm -f /my-web
+docker rm -f /my-db
+```
+
+## Delete the containers
+
+In the above snapshot, we can see that we have to the ‘-f’ flag as it is going to remove the container, and if we don’t use that flag, then it will throw an error that the running container cannot be removed.
+
+Step 3: We can only delete the link between the containers as well using the below command:
+
+```
+docker rm -l /my-web/db
+```
+
+only delete the link between the containers as well
+
+Explanation:
+In the above snapshot, we recreate the linked containers and checked that link using the ‘inspect’ command. After that, we removed the link using the ‘-l’ flag, and we can that there is no link available now; however, containers created earlier are still running.
+
+## Delete the attached anonymous volume while deleting the container.
+
+Step 1: First, we need to create a container with an anonymous volume attached to it to accomplish this scenario. Here is the command to create a container with anonymous volume:
+
+```
+docker run -d -v /root --name test-cont alpine
+```
+
+Step 2: Now, we can use the ‘-v’ option to delete the container as well as associated anonymous volume to the container as shown below:
+
+```
+docker rm -v test-cont
+```
+
+Output:
+we can use the ‘-v’ option
+
+In the above example, we can see that there was no volume before creating the container, and there is a volume created after container creation.
+
+That volume is anonymous volume, so we have used the ‘-v’ flag to remove the anonymous volume along with the container.
+
+
+## Delete all containers that are in exited state.
+
+We can use the ‘docker ps’ command to query the exited containers first, and then we can pass it to the ‘docker rm’ command as below:
+
+
+```
+docker ps -a
+```
+
+Delete all containers
+Code:
+
+```
+docker rm $(docker ps -a -q)
+```
+
+Explanation:
+
+In the above snapshot, we have a few stopped containers and one running container, and when we ran the command, it deleted all the stopped containers but not the running one; however, if we use the ‘-f’ option, then it will delete all the containers exits on the host.
+
+It is an easy and quick way to remove containers as compared to the ‘docker container rm’ command.
+We do not have to clean up the anonymous volumes as it removes those volumes along with the container; if we use the ‘-v’ option, that is cool.
+
 7. docker stop
 
 Usage: docker stop <container id>
