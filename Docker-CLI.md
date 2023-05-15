@@ -1337,7 +1337,6 @@ Usage: docker stop <container id>
 
 This command stops a running container
 
-docker_stop - Docker Commands - Edureka
 
 8. docker kill
 
@@ -1345,7 +1344,6 @@ Usage: docker kill <container id>
 
 This command kills the container by stopping its execution immediately. The difference between ‘docker kill’ and ‘docker stop’ is that ‘docker stop’ gives the container time to shutdown gracefully, in situations when it is taking too much time for getting the container to stop, one can opt to kill it
 
-docker_kill - Docker Commands - Edureka
 
 9. docker commit
 
@@ -1353,14 +1351,11 @@ Usage: docker commit <conatainer id> <username/imagename>
 
 This command creates a new image of an edited container on the local system
 
-docker_commit - Docker Commands - Edureka
 
 10. docker login
 
-DevOps Training
 This command is used to login to the docker hub repository
 
-docker_login - Docker Commands - Edureka
 
 11. docker push
 
@@ -1368,21 +1363,7 @@ Usage: docker push <username/image name>
 
 This command is used to push an image to the docker hub repository
 
-docker_push - Docker Commands - Edureka
 
-12. docker images
-
-This command lists all the locally stored docker images
-
-docker_images - Docker Commands - Edureka
-
-13. docker rm
-
-Usage: docker rm <container id>
-
-This command is used to delete a stopped container
-
-docker_rm - Docker Commands - Edureka
 
 14. docker rmi
 
@@ -1390,15 +1371,13 @@ Usage: docker rmi <image-id>
 
 This command is used to delete an image from local storage
 
-docker_rmi - Docker Commands - Edureka
+
 
 15. docker build
 
 Usage: docker build <path to docker file>
 
 This command is used to build an image from a specified docker file
-
-
 
 
 ## Run exited docker container
