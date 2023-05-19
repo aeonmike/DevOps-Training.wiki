@@ -116,3 +116,68 @@ Docker documentation recommends to use COPY command.
 
  CMD - allows you to set a default command which will be executed only when you run a container without specifying a command. If a Docker container runs with a command, the default command will be ignored.
 
+---------------------
+
+# EXERCISE 1A - Dockerfile building java apps
+
+To install Apache Tomcat in an Ubuntu 20.04-based Docker image, you can create a Dockerfile with the following steps:
+
+```
+nano Dockerfile
+```
+
+```
+# Use Ubuntu 20.04 as the base image
+FROM ubuntu:20.04
+
+# Install OpenJDK and other dependencies
+RUN apt-get update && \
+    apt-get install -y openjdk-11-jdk curl && \
+    rm -rf /var/lib/apt/lists/*
+
+# Set environment variables for Tomcat version and installation directory
+ENV TOMCAT_VERSION=v10.1.8
+ENV TOMCAT_INSTALL_DIR=/opt/tomcat
+
+# Download and extract Apache Tomcat
+RUN curl -fsSL https://downloads.apache.org/tomcat/tomcat-10/bin/apache-tomcat-10.1.8.tar.gz -o tomcat.tar.gz && \
+    mkdir $TOMCAT_INSTALL_DIR && \
+    tar -xf tomcat.tar.gz --strip-components=1 -C $TOMCAT_INSTALL_DIR && \
+    rm tomcat.tar.gz
+
+# Set the working directory to Tomcat bin
+WORKDIR $TOMCAT_INSTALL_DIR/bin
+
+# Set the working directory to Tomcat root
+WORKDIR /usr/local/tomcat/webapps/ROOT
+
+# Remove the default Tomcat web application
+RUN rm -rf /usr/local/tomcat/webapps/ROOT/*
+
+# Copy all files from the local webapp folder to Tomcat root
+COPY ./webapp/. .
+
+# Start Apache Tomcat
+CMD ["catalina.sh", "run"]
+```
+
+
+Replace <version> with the desired version of Apache Tomcat https://downloads.apache.org/tomcat/. For example, you can use 9.0.57 to install the latest Tomcat 9 version in our case we install tomcat 10.
+
+To build the Docker image, run the following command in the same directory as your Dockerfile:
+
+```
+docker build -t my-tomcat-image .
+```
+
+## After building the image, you can run a container based on it using the following command:
+
+```
+docker run -d -p 8080:8080 my-tomcat-image
+```
+
+This command will start a container based on the image you built and map port 8080 of the container to port 8080 on the host machine. You can adjust the port mapping (-p) as needed.
+
+Now, you should be able to access Apache Tomcat by visiting http://localhost:8080 in your browser.
+
+Note: This Dockerfile installs Apache Tomcat directly in the Ubuntu image. If you require additional customizations or configurations, you can modify the Dockerfile accordingly.
