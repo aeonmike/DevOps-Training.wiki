@@ -171,6 +171,7 @@ You can see that we’ve set an environment variable in our image (MY_NAME) and 
 docker build --tag $USER:ubuntu --file Dockerfile.02 .
 ```
 
+```
 Sending build context to Docker daemon  95.74kB
 Step 1/6 : FROM ubuntu:latest
  ---> 7698f282e524
@@ -203,13 +204,15 @@ We’ve re-used the tag ($USER:ubuntu), so this version will replace the old one
 docker run -t -i --rm $USER:ubuntu /app/hello.pl
 ```
 
-`Hello YourName`
+Hello YourName
 
 What happens if we update our script, will docker be smart enough to pick up the changes? Yes, up to a point.
 
 Let’s start by copying a new version of the script in place, and re-build the image:
 
+```
 cp hello-user-with-args.pl hello-user.pl 
+```
 
 ```
 docker build --tag $USER:ubuntu --file Dockerfile.02 .
