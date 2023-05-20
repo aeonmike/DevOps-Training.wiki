@@ -105,6 +105,18 @@ sudo echo deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] \
 sudo apt update -y
 }
   ```
+
+## If you got some KEY error you can test this other Key add CLI
+
+```
+{
+wget -q -O - https://pkg.jenkins.io/debian-stable/jenkins.io.key | sudo apt-key add -
+sudo sh -c 'echo deb http://pkg.jenkins.io/debian-stable binary/ > /etc/apt/sources.list.d/jenkins.list'
+sudo apt update
+sudo apt install jenkins
+}
+
+```
   
 3. Install Jenkins and configure it not to be reachable directly
  
