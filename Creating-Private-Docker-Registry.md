@@ -24,6 +24,20 @@ mkdir -p ~/docker-registry
 }
 ```
 
+
+# Add the following configuration in the /etc/docker/daemon.json:
+
+`nano /etc/docker/daemon.json`
+
+
+```
+{
+    "insecure-registries":[
+        "localhost:5000"
+    ]
+}
+```
+
 -----
 
 # Creating the Docker compose file
