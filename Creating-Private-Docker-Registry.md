@@ -31,11 +31,17 @@ mkdir -p ~/docker-registry
 
 
 ```
+cat <<EOF | sudo tee /etc/docker/daemon.json
 {
-    "insecure-registries":[
-        "localhost:5000"
-    ]
-}
+      "insecure-registries": ["localhost:5000"],
+      "exec-opts": ["native.cgroupdriver=cgroupfs"],
+      "log-driver": "json-file",
+      "log-opts": {
+      "max-size": "100m"
+   },
+       "storage-driver": "overlay2"
+       }
+EOF
 ```
 
 -----
